@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Absensi Istirahat</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-chart-bar"></i> Dashboard Absensi Istirahat</h1>
+        <nav>
+          <a href="/"><i class="fas fa-camera"></i> Scan</a>
+          <a href="/dashboard" class="active"
+            ><i class="fas fa-chart-bar"></i> Dashboard</a
+          >
+        </nav>
+      </header>
+
+      <main>
+        <div class="dashboard-container">
+          <!-- Filter Section -->
+          <div class="filter-section">
+            <h2><i class="fas fa-filter"></i> Filter Data</h2>
+            <div class="filter-controls">
+              <div class="filter-group">
+                <label for="filter-tanggal"
+                  ><i class="fas fa-calendar"></i> Tanggal:</label
+                >
+                <input type="date" id="filter-tanggal" />
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-unit"
+                  ><i class="fas fa-building"></i> Unit:</label
+                >
+                <select id="filter-unit">
+                  <option value="all">Semua Unit</option>
+                  <!-- Options akan diisi oleh JavaScript -->
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-shift"
+                  ><i class="fas fa-clock"></i> Shift:</label
+                >
+                <select id="filter-shift">
+                  <option value="all">Semua Shift</option>
+                  <!-- Options akan diisi oleh JavaScript -->
+                </select>
+              </div>
+
+              <div class="filter-buttons">
+                <button id="btn-apply-filter" class="btn-primary">
+                  <i class="fas fa-search"></i> Terapkan Filter
+                </button>
+                <button id="btn-reset-filter" class="btn-secondary">
+                  <i class="fas fa-redo"></i> Reset
+                </button>
+                <button id="btn-export" class="btn-success">
+                  <i class="fas fa-file-excel"></i> Export Excel
+                </button>
+                <button id="btn-upload" class="btn-info">
+                  <i class="fas fa-upload"></i> Upload Data Karyawan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload Modal -->
+          <div id="upload-modal" class="modal hidden">
+            <div class="modal-content">
+              <span class="close-modal">&times;</span>
+              <h3><i class="fas fa-upload"></i> Upload Data Karyawan</h3>
+              <p>
+                Upload file Excel dengan format kolom: NIK, NAMA, UNIT, SHIFT
+                KERJA
+              </p>
+              <form id="upload-form">
+                <input type="file" id="file-input" accept=".xlsx" />
+                <button type="submit" class="btn-primary">
+                  <i class="fas fa-upload"></i> Upload
+                </button>
+              </form>
+              <div id="upload-status"></div>
+            </div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="statistics-section">
+            <h2><i class="fas fa-chart-pie"></i> Statistik</h2>
+            <div class="stats-cards">
+              <div class="stat-card">
+                <h3>Total Absensi</h3>
+                <p id="total-absensi">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Belum Masuk</h3>
+                <p id="pending-count">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Durasi > 60m</h3>
+                <p id="overdue-count">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Rata-rata Durasi</h3>
+                <p id="avg-duration">0 m</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Table -->
+          <div class="data-section">
+            <h2><i class="fas fa-table"></i> Data Absensi</h2>
+            <div class="table-container">
+              <table id="absensi-table" class="display">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>NIK</th>
+                    <th>Nama</th>
+                    <th>Unit</th>
+                    <th>Shift</th>
+                    <th>Keluar</th>
+                    <th>Masuk</th>
+                    <th>Durasi</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Sistem Absensi Istirahat &copy; 2024</p>
+      </footer>
+    </div>
+
+    <!-- Include JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  </body>
+</html>

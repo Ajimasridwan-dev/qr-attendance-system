@@ -1,0 +1,59 @@
+# .gitignore untuk MacBook
+
+# Virtual Environment
+venv/
+.env/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Database
+*.db
+*.sqlite3
+attendance.db
+
+# Uploads (tidak diupload ke GitHub)
+uploads/*
+!uploads/.gitkeep
+
+# Backup files
+backups/
+
+# Excel files (kecuali template)
+*.xlsx
+*.xls
+!karyawan_template.xlsx
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# macOS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

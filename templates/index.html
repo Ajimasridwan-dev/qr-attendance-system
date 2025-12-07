@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan QR Absensi Istirahat</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-qrcode"></i> Scan QR Absensi Istirahat</h1>
+        <nav>
+          <a href="/" class="active"><i class="fas fa-camera"></i> Scan</a>
+          <a href="/dashboard"><i class="fas fa-chart-bar"></i> Dashboard</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="scan-container">
+          <div class="mode-selector">
+            <button id="mode-keluar" class="mode-btn active">
+              <i class="fas fa-door-open"></i> Istirahat Keluar
+            </button>
+            <button id="mode-masuk" class="mode-btn">
+              <i class="fas fa-door-closed"></i> Istirahat Masuk
+            </button>
+          </div>
+
+          <div class="scanner-section">
+            <div id="reader"></div>
+            <div class="manual-input">
+              <h3>Atau Input Manual NIK:</h3>
+              <input type="text" id="manual-nik" placeholder="Masukkan NIK" />
+              <button id="btn-manual-submit">Submit</button>
+            </div>
+          </div>
+
+          <div class="result-section">
+            <h2><i class="fas fa-user"></i> Data Karyawan</h2>
+            <div id="result" class="hidden">
+              <div class="info-card">
+                <div class="info-row">
+                  <span class="label">NIK:</span>
+                  <span id="info-nik" class="value">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Nama:</span>
+                  <span id="info-nama" class="value">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Unit:</span>
+                  <span id="info-unit" class="value">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Shift:</span>
+                  <span id="info-shift" class="value">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Waktu:</span>
+                  <span id="info-waktu" class="value">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Status:</span>
+                  <span id="info-status" class="value">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-message">
+              <div id="status-message" class="hidden"></div>
+            </div>
+          </div>
+
+          <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Petunjuk Penggunaan:</h3>
+            <ol>
+              <li>
+                Pilih mode <strong>Istirahat Keluar</strong> atau
+                <strong>Istirahat Masuk</strong>
+              </li>
+              <li>Arahkan kamera ke QR code karyawan</li>
+              <li>Sistem akan otomatis memproses scan</li>
+              <li>Untuk scan cepat, tidak perlu klik tombol berulang</li>
+              <li>Mode akan tetap aktif hingga diganti</li>
+            </ol>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Sistem Absensi Istirahat &copy; 2024</p>
+      </footer>
+    </div>
+
+    <!-- Include QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

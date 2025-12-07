@@ -275,6 +275,5 @@ def export_excel():
     return send_file(filepath, as_attachment=True)
 
 if __name__ == '__main__':
-    # Buat folder uploads jika belum ada
-    os.makedirs('uploads', exist_ok=True)
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host='0.0.0.0', port=port, debug=False)  # debug=False penting!

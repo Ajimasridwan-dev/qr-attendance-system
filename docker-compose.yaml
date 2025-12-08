@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "10000:10000"
+    environment:
+      - PORT=10000
+      - FLASK_DEBUG=0
+      - FLASK_ENV=production
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    # Memory limit: these keys may be honored differently depending on runtime
+    mem_limit: 2g
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    # Provide a 2G tmpfs (ephemeral) inside the container at /data
+    tmpfs:
+      - /data:rw,size=2g
+
+volumes:
+  uploads:
+    driver: local
